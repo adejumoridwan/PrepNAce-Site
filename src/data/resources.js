@@ -102,5 +102,13 @@ export const resources = [
     topic: "Number Bases and Modular Arithmetic",
     description: "A quick reference guide for number bases and modular arithmetic concepts.",
     file: "/resources/mathematics/1_number_bases.pdf"
+   },
+   {
+    slug: "measurements-and-units",
+    title: "Measurements and Units",
+    subject: "Physics",
+    topic: "Measurements and Units",
+    description: "A quick reference guide for measurements and units concepts.",
+    file: "/resources/physics/1_measurements_and_units.pdf"
    }
 ];
