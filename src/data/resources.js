@@ -110,5 +110,13 @@ export const resources = [
     topic: "Measurements and Units",
     description: "A quick reference guide for measurements and units concepts.",
     file: "/resources/physics/1_measurements_and_units.pdf"
+   },
+   {
+    slug: "measurements-and-scientific-methods",
+    title: "Measurements and Scientific Methods",
+    subject: "Chemistry",
+    topic: "Measurements and Scientific Methods",
+    description: "A quick reference guide for measurements and scientific methods concepts.",
+    file: "/resources/chemistry/1_measurements_and_scientific_methods.pdf"
    }
 ];
