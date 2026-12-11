@@ -51,9 +51,9 @@ export const siteConfig = {
 	url: SITE_URL,
 	tagline: 'Academic Excellence & Success',
 	description: 'PrepNAce helps students learn, prepare for examinations, develop useful skills and achieve their academic goals.',
-	mail: 'adejumo999@gmail.com',
+	mail: 'contact@prepnace.online',
 	contact: {
-		email: 'adejumo999@gmail.com',
+		email: 'contact@prepnace.online',
 		whatsapp: '+2349021138475',
 		phone: '+2349021138475',
 	},

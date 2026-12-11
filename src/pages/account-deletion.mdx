@@ -1,0 +1,81 @@
+import Layout from "@/layouts/Layout.astro";
+import { siteConfig } from "@/config/site.js";
+
+<Layout title="Account Deletion | PrepNAce" description="Learn how to permanently delete your PrepNAce account and understand what is removed.">
+  <main class="site-container py-14 md:py-20">
+    <article class="article-wrapper">
+      <header class="article-header">
+        <h1 class="article-title font-brand">Delete Your PrepNAce Account</h1>
+        <p class="article-meta text-sm text-neutral-500 dark:text-neutral-400">
+          Permanent account deletion
+        </p>
+      </header>
+      <div class="article-content">
+
+PrepNAce allows users to permanently delete their accounts directly through the mobile application.
+
+Account deletion is irreversible and removes your account, associated learning history and paid access. If you only want to stop using PrepNAce temporarily, use the **Log out** option instead. Logging out preserves your account and learning progress.
+
+## 1. Delete from the PrepNAce app
+
+1. Open the PrepNAce application.
+2. Go to **Account**.
+3. Open the account deletion option.
+4. Review the consequences of permanent deletion.
+5. Enter your account password for identity verification.
+6. Type **DELETE** in the confirmation field.
+7. Select **Delete my account permanently**.
+
+These steps verify that the request is intentional and authorised by the account holder.
+
+If you have uninstalled the app, you may reinstall it and sign in to complete deletion if you still have access to your account. If you cannot access or reinstall the app, use the contact option in section 5 below.
+
+## 2. What will be deleted
+
+When account deletion is completed, PrepNAce permanently removes:
+
+- Your account profile and associated personal information.
+- Your username and account sign-in information.
+- Account authentication and access.
+- Practice and mock examination history and results.
+- Subject and topic performance records.
+- Weak-topic analytics and recommendations.
+- XP points, levels, streaks, badges and achievements.
+- Leaderboard position and learning progress.
+- Bookmarks, study planner information and local account-related data.
+- Question reports, feedback and complaints submitted through the account.
+
+Your username becomes available for registration by another user. If you register again with the same email address, you receive a completely new account. Previous account progress, learning history and paid entitlement cannot be restored.
+
+## 3. Licences and refunds
+
+Deleting your account revokes your existing paid access. It does not automatically cancel or refund a purchase, and a licence or payment cannot be transferred to a new account.
+
+For purchases made through Google Play or another third-party provider, cancellation and refund requests must follow that provider's applicable policies.
+
+## 4. Information that may be retained
+
+Some limited financial, transaction and licence-redemption records may be retained where required by law or necessary for accounting, fraud prevention, security or legal purposes.
+
+Retained payment records will not include your name, email address or device information. They will not be used to reactivate your deleted account or restore access to paid features.
+
+## 5. Need help deleting your account
+
+If you have uninstalled the app or can no longer access it, you can still request account deletion by contacting PrepNAce:
+
+<a href="/contact/" class="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-white hover:bg-primary-strong">
+  Contact PrepNAce
+</a>
+
+You may also email <a href={`mailto:${siteConfig.contact.email}?subject=${encodeURIComponent("Account deletion request")}&body=${encodeURIComponent("Account deletion request\n\nRegistered name:\nRegistered email address:\nUsername:\nDevice or account identifier, if available:\nApproximate registration date:\n\nPlease delete my PrepNAce account.\n\nI understand that account deletion is permanent and cannot be undone.")}`}>{siteConfig.contact.email}</a>.
+
+Include the registered name and email address associated with the account, your username, and any other available account identifier. PrepNAce may request reasonable additional information to verify your identity before processing the request. Do not send your password or payment card details by email.
+
+After verification, PrepNAce will delete or anonymise the account information where legally permissible and confirm the outcome. Account deletion requests are handled in accordance with applicable data protection laws, including the Nigeria Data Protection Act 2023.
+
+For more information, review the [Privacy Policy](/privacy/).
+
+      </div>
+    </article>
+  </main>
+</Layout>
