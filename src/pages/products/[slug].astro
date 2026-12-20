@@ -1,5 +1,4 @@
 ---
-import { BookOpen, ChartNoAxesColumnIncreasing, Target } from "@lucide/astro";
 import Layout from "@/layouts/Layout.astro";
 import ComingSoon from "@/components/ui/ComingSoon.astro";
 import AppDownloadDropdown from "@/components/ui/AppDownloadDropdown.astro";
@@ -14,16 +13,33 @@ export function getStaticPaths() {
 
 const { product } = Astro.props;
 const isAvailable = product.status === "available";
+const features = [
+  { title: "Practise past questions", description: "Get familiar with JAMB, WAEC and NECO question formats." },
+  { title: "Study by subject and topic", description: "Point your practice at the areas in your study plan." },
+  { title: "Track performance", description: "Review results and spot the topics that need more attention." },
+];
 ---
 
 <Layout title={`${product.name} | PrepNAce`} description={product.description}>
-  {isAvailable ? <main class="site-container py-14 md:py-20">
-    <header class="max-w-3xl border-l-2 border-accent pl-6"><p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary dark:text-primary-light">PrepNAce Product · Available</p><h1 class="mt-3 font-brand text-5xl text-neutral-900 dark:text-white">{product.name}</h1><p class="mt-5 text-base leading-8 text-neutral-600 dark:text-neutral-300">{product.description} Prepare for CBT examinations through regular practice and clearer insight into your progress.</p></header>
-    <section class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[
-      { title: "Practise past questions", description: "Build familiarity with question formats across JAMB, WAEC and NECO.", icon: BookOpen },
-      { title: "Study by subject and topic", description: "Focus practice on the areas that matter to your learning plan.", icon: Target },
-      { title: "Track performance", description: "Review your results and identify topics that deserve more attention.", icon: ChartNoAxesColumnIncreasing },
-    ].map(({ title, description, icon: Icon }) => <article class="border border-neutral-200 p-5 dark:border-neutral-700"><Icon size={22} class="text-primary dark:text-primary-light" /><h2 class="mt-4 font-semibold text-neutral-900 dark:text-white">{title}</h2><p class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-300">{description}</p></article>)}</section>
-    <AppDownloadDropdown className="mt-10" />
+  {isAvailable ? <main class="site-container py-12 md:py-20">
+    <div class="grid gap-12 md:grid-cols-[1.2fr_1fr] md:items-start">
+      <header>
+        <p class="t-small"><a href="/products/" class="link font-normal">Products</a> <span aria-hidden="true">/</span> Available now</p>
+        <h1 class="t-h1 mt-3">{product.name}</h1>
+        <p class="t-lead mt-5">{product.description} Get ready for computer-based exams through regular practice and a <span class="pen-mark">clearer view of your progress</span>.</p>
+        <AppDownloadDropdown className="mt-8" />
+      </header>
+      <section class="panel p-7 sm:p-9" aria-labelledby="features-heading">
+        <h2 id="features-heading" class="t-h3">What you can do in the app</h2>
+        <dl class="mt-5 space-y-5">
+          {features.map(({ title, description }) => (
+            <div>
+              <dt class="font-bold">{title}</dt>
+              <dd class="t-small mt-1">{description}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
   </main> : <ComingSoon name={product.name} description={product.description} returnUrl="/products/" />}
 </Layout>

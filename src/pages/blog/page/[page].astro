@@ -34,16 +34,15 @@ const currentPage = parseInt(page);
 ---
 
 <Layout title={`Blog | PrepNAce`} description="Ideas and guidance on exam preparation, study skills, student life and education.">
-  <section class="relative z-20 container mx-auto my-12 px-7 lg:px-0">
-    <PageHeader
-      title="Blog"
-      description="Practical ideas to help learners prepare, grow and succeed."
-    />
-  </section>
-  <section class="relative z-20 mx-auto my-12 px-7 lg:px-0">
-    <div class="mt-12">
-      <BlogSection
-        title="All Articles"
+  <main class="py-12 md:py-20">
+    <div class="site-container mb-12">
+      <PageHeader
+        title="Blog"
+        description="Practical advice on revision, exam week, study routines and student life."
+      />
+    </div>
+    <BlogSection
+        title="All articles"
         listPage={true}
         pagination={{
           enable: true,
@@ -51,6 +50,5 @@ const currentPage = parseInt(page);
         }}
         postsPerPage={POSTS_PER_PAGE}
       />
-    </div>
-  </section>
+  </main>
 </Layout>

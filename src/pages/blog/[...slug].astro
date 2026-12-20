@@ -33,6 +33,7 @@ if (!entry) {
 
 const { Content, headings } = await render(entry);
 const filtered = headings.filter(h => h.depth <= 2);
+const topics = [...new Set([entry.data.category, ...(entry.data.tags ?? [])].filter(Boolean))] as string[];
 const postUrl = new URL(`/blog/${entry.id}/`, Astro.site).toString();
 ---
 
@@ -54,72 +55,42 @@ const postUrl = new URL(`/blog/${entry.id}/`, Astro.site).toString();
 	<div id="reading-progress" class="reading-progress" style="transform: scaleX(0);"></div>
 
 	<div class="post article">
-		<main class="relative site-container mx-auto my-8 md:my-12">
-			<!-- Article header -->
-			<header class="article-header">
-				<!-- Tags -->
-				<div class="article-tags">
-					{entry.data.category && <span class="article-tag letter-spacing-wide text-xs">{entry.data.category}</span>}
-					{entry.data.tags && entry.data.tags.length > 0 ? (
-						entry.data.tags.map(tag => (
-							<span class="article-tag letter-spacing-wide text-xs">{tag}</span>
-						))
-					) : (
-						<span class="article-tag text-xs">Article</span>
-					)}
-				</div>
-
-				<!-- Title -->
-				<h1 class="article-title font-brand">
-					{entry.data.title}
-				</h1>
-
-				<!-- Metadata -->
-				<div class="article-meta text-sm text-neutral-500 dark:text-neutral-400">
+		<div class="site-container my-10 md:my-16">
+			<header class="article-header lg:ml-[calc(12rem+3rem)] lg:mr-auto">
+				<p class="article-tags"><a href="/blog/" class="link font-normal">Blog</a>{topics.length > 0 && <> <span aria-hidden="true">/</span> {topics.join(", ")}</>}</p>
+				<h1 class="article-title">{entry.data.title}</h1>
+				<p class="article-meta">
 					<span>By {entry.data.author}</span>
-					<span class="article-meta-divider"></span>
-					<time datetime={entry.data.publishDate.toISOString()}>
-						{entry.data.publishDate.toLocaleDateString('en-US', {
-							year: 'numeric',
-							month: 'long',
-							day: 'numeric'
-						})}
-					</time>
-					{entry.data.read && (
-						<>
-							<span class="article-meta-divider"></span>
-							<span>{entry.data.read} min read</span>
-						</>
-					)}
-				</div>
+					<time datetime={entry.data.publishDate.toISOString()}>{entry.data.publishDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+					{entry.data.read && <span>{entry.data.read} minute read</span>}
+				</p>
 			</header>
 
-			<!-- Content area -->
-			<div class="relative flex flex-col lg:flex-row gap-8 lg:gap-12 xl:gap-16">
-				<!-- Left TOC - Fixed on desktop -->
-				<aside class="relative hidden lg:block lg:w-40 xl:w-50 flex-shrink-0">
-					<div class="toc-sticky-wrapper">
-						<Toc headings={filtered} />
-					</div>
-				</aside>
-
-				<!-- Article content -->
-				<div class="relative flex-1 min-w-0 w-full lg:max-w-none">
-					<article class="article-wrapper">
-						<div class="article-content">
-							<Content />
+			<div class="flex flex-col gap-10 lg:flex-row lg:gap-12">
+				{filtered.length > 0 && (
+					<aside class="lg:w-48 lg:shrink-0">
+						<div class="toc-sticky-wrapper">
+							<Toc headings={filtered} />
 						</div>
-					</article>
-				</div>
+					</aside>
+				)}
+				<article class="article-wrapper min-w-0 flex-1 lg:ml-0">
+					<div class="article-content">
+						<Content />
+					</div>
+					<p class="mt-14"><a href="/blog/" class="link">Back to all articles</a></p>
+				</article>
 			</div>
-		</main>
+		</div>
 	</div>
 </PostLayout>
 
 <style>
-.toc-sticky-wrapper {
-  position: sticky;
-  top: 8rem;
+@media (min-width: 1024px) {
+  .toc-sticky-wrapper {
+    position: sticky;
+    top: 6rem;
+  }
 }
 </style>
 

@@ -1,22 +1,69 @@
 ---
-import { ArrowRight, ChartNoAxesColumnIncreasing, Info, ClipboardCheck, Layers } from "@lucide/astro";
+import { ArrowRight } from "@lucide/astro";
 import Layout from "@/layouts/Layout.astro";
 import { siteConfig } from "@/config/site.js";
 
-const exams = ["JAMB", "WAEC", "NECO", "POST-UTME", "General CBT preparation"];
-const methods = [
-  { title: "Past-question practice", text: "Build familiarity with question styles and practise applying what you know.", icon: ClipboardCheck },
-  { title: "Topic-based learning", text: "Focus revision around specific subjects and topics to make study sessions more useful.", icon: Layers },
-  { title: "Performance tracking", text: "Review practice results to notice progress and identify areas for more attention.", icon: ChartNoAxesColumnIncreasing },
-  { title: "Explanations & resources", text: "Strengthen understanding with clear explanations and supporting study materials.", icon: Info },
+const exams = [
+  { name: "JAMB", text: "Unified Tertiary Matriculation Examination (UTME)" },
+  { name: "WAEC", text: "West African Senior School Certificate Examination" },
+  { name: "NECO", text: "Senior School Certificate Examination" },
+  { name: "POST-UTME", text: "University screening tests; a dedicated product is in development" },
+  { name: "General CBT", text: "Getting comfortable answering on a computer, against the clock" },
+];
+
+const steps = [
+  { title: "Practise past questions", text: "Get used to how questions are asked and practise applying what you know." },
+  { title: "Revise by topic", text: "Focus each session on one subject and topic, so the work adds up." },
+  { title: "Check your results", text: "Look back at practice scores to see progress and find the topics that need more time." },
+  { title: "Fill the gaps", text: "Go back to explanations and study materials for the topics you missed." },
 ];
 ---
 
 <Layout title="Exam Preparation | PrepNAce" description="Prepare for JAMB, WAEC, NECO, POST-UTME and CBT examinations with focused practice and useful study resources.">
-  <main class="site-container py-14 md:py-20">
-    <header class="max-w-3xl border-l-2 border-accent pl-6"><p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary dark:text-primary-light">Exam Preparation</p><h1 class="mt-3 font-brand text-5xl leading-tight text-neutral-900 dark:text-white">Prepare with a plan, not guesswork.</h1><p class="mt-5 text-base leading-8 text-neutral-600 dark:text-neutral-300">Build knowledge and confidence for JAMB, WAEC, NECO, POST-UTME and general computer-based tests. PrepNAce brings practice and learning resources together to support consistent preparation.</p></header>
-    <section class="mt-10 flex flex-wrap gap-2">{exams.map((exam) => <span class="border border-primary/20 bg-white px-3 py-2 text-sm font-medium text-primary dark:bg-bg-secondary-dark dark:text-primary-light">{exam}</span>)}</section>
-    <section class="mt-14 grid gap-4 sm:grid-cols-2">{methods.map(({ title, text, icon: Icon }) => <article class="flex gap-4 border border-neutral-200 p-5 dark:border-neutral-700"><Icon class="mt-0.5 shrink-0 text-primary dark:text-primary-light" size={22} /><div><h2 class="font-semibold text-neutral-900 dark:text-white">{title}</h2><p class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-300">{text}</p></div></article>)}</section>
-    <section class="mt-14 grid items-center gap-8 border-y border-primary/15 py-8 md:grid-cols-[1fr_auto]"><div><p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary dark:text-primary-light">Study anywhere</p><h2 class="mt-2 font-brand text-3xl text-neutral-900 dark:text-white">PrepNAce App</h2><p class="mt-2 max-w-xl text-sm leading-6 text-neutral-600 dark:text-neutral-300">Practice JAMB, WAEC and NECO past questions, study by subject and topic, identify weaker areas and track your performance.</p></div><a href={siteConfig.products[0].url} class="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-white">Explore the PrepNAce App <ArrowRight size={16} /></a></section>
+  <main class="site-container py-12 md:py-20">
+    <header class="max-w-3xl">
+      <h1 class="t-h1">Exam preparation</h1>
+      <p class="t-lead mt-5">Prepare with <span class="pen-mark">a plan, not guesswork</span>. PrepNAce pairs past-question practice with study materials, so you can see what to revise and then revise it.</p>
+    </header>
+
+    <section class="mt-14 grid gap-10 md:grid-cols-[1fr_1.3fr]" aria-labelledby="exams-heading">
+      <div>
+        <h2 id="exams-heading" class="t-h2">Exams covered</h2>
+        <p class="t-body mt-3">Nigerian school-leaving and university entrance exams.</p>
+      </div>
+      <table class="w-full text-left">
+        <caption class="sr-only">Exams PrepNAce helps you prepare for</caption>
+        <tbody>
+          {exams.map((exam) => (
+            <tr class="border-t border-line align-top">
+              <th scope="row" class="w-36 py-4 pr-4 text-lg font-bold">{exam.name}</th>
+              <td class="t-small py-4">{exam.text}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="mt-16 md:mt-24" aria-labelledby="method-heading">
+      <h2 id="method-heading" class="t-h2">How a study cycle works</h2>
+      <ol class="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((step, i) => (
+          <li>
+            <h3 class="t-h3"><span class="sr-only">Step {i + 1}: </span>{step.title}</h3>
+            <p class="t-body mt-2">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="mt-16 bg-band md:mt-24 -mx-4 px-4 py-12 sm:-mx-6 sm:px-6 md:rounded-xl md:mx-0 md:px-10">
+      <div class="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+        <div>
+          <h2 class="t-h2">Practise in the PrepNAce App</h2>
+          <p class="t-body mt-3">JAMB, WAEC and NECO past questions, practice by subject and topic, and a record of your performance.</p>
+        </div>
+        <a href={siteConfig.products[0].url} class="btn btn-primary">About the PrepNAce App <ArrowRight size={18} aria-hidden="true" /></a>
+      </div>
+    </section>
   </main>
 </Layout>

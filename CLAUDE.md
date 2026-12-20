@@ -41,7 +41,7 @@ pnpm check
 - `src/content/post/<slug>/index.mdx` - blog articles.
 - `src/components/sections/Header.astro` and `Footer.astro` - shared navigation/footer.
 - `src/components/ui/ComingSoon.astro` - reusable unavailable state.
-- `src/styles/global.css` - Tailwind v4 theme and PrepNAce design tokens.
+- `src/styles/global.css` - Tailwind v4 theme, PrepNAce design tokens and shared controls (see `docs/DESIGN.md`; UI follows `unvibe.md`).
 - `src/layouts/Layout.astro` and `Meta.astro` - global shell, canonical/SEO metadata and structured data.
 - `public/resources/` - static PDF files.
 

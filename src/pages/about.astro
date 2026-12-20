@@ -1,23 +1,47 @@
 ---
-import { BookOpen, Compass, GraduationCap, Layers, Lightbulb, Users } from "@lucide/astro";
 import Layout from "@/layouts/Layout.astro";
 import { siteConfig } from "@/config/site.js";
 
-const pillars = [
-  { title: "Teaching & Coaching", icon: GraduationCap },
-  { title: "Exam Preparation", icon: BookOpen },
-  { title: "Learning Resources", icon: Layers },
-  { title: "Student Opportunities", icon: Compass },
-  { title: "Software Products", icon: Lightbulb },
-  { title: "Skills & Growth", icon: Users },
+const areas = [
+  { title: "Teaching and coaching", text: "Lessons, study-skills support and mentoring.", href: "/teaching-coaching/" },
+  { title: "Exam preparation", text: "Practice for JAMB, WAEC, NECO and CBT exams.", href: "/exam-prep/" },
+  { title: "Learning resources", text: "Study PDFs organised by subject and topic.", href: "/resources/" },
+  { title: "Software products", text: "The PrepNAce App, with more tools in development.", href: "/products/" },
+  { title: "Skills and growth", text: "Practical skills that go past the syllabus.", href: "/products/skills/" },
+  { title: "Student opportunities", text: "Programmes and openings for young people.", href: "/products/opportunity/" },
 ];
 ---
 
 <Layout title="About PrepNAce | Academic Excellence & Success" description={siteConfig.description}>
-  <main class="site-container py-14 md:py-20">
-    <header class="max-w-3xl border-l-2 border-accent pl-6"><p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary dark:text-primary-light">About PrepNAce</p><h1 class="mt-3 font-brand text-5xl leading-tight text-neutral-900 dark:text-white">Helping students learn, prepare, grow and succeed.</h1><p class="mt-5 text-base leading-8 text-neutral-600 dark:text-neutral-300">PrepNAce is an education and student-development platform focused on helping learners build knowledge, prepare for examinations, develop useful skills and achieve academic success.</p></header>
-    <section class="mt-14 max-w-3xl"><h2 class="font-brand text-3xl text-neutral-900 dark:text-white">A growing education ecosystem</h2><p class="mt-4 text-sm leading-7 text-neutral-600 dark:text-neutral-300">Education extends beyond a single examination. PrepNAce brings together practical learning support, exam preparation, useful resources, products and opportunities for student growth.</p></section>
-    <section class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{pillars.map(({ title, icon: Icon }) => <div class="flex items-center gap-3 border border-neutral-200 bg-white p-4 dark:border-neutral-700 dark:bg-bg-secondary-dark"><Icon size={20} class="text-primary dark:text-primary-light" /><span class="text-sm font-medium text-neutral-800 dark:text-neutral-100">{title}</span></div>)}</section>
-    <section class="mt-14 border-t border-primary/15 pt-8"><h2 class="font-brand text-3xl text-neutral-900 dark:text-white">The goal</h2><p class="mt-3 max-w-2xl text-sm leading-7 text-neutral-600 dark:text-neutral-300">To make useful educational support easier to find and to help students build the knowledge, confidence and capabilities they can carry forward.</p><a href="/teaching-coaching/" class="mt-5 inline-block text-sm font-semibold text-primary underline decoration-accent underline-offset-4 dark:text-primary-light">Explore Teaching & Coaching</a></section>
+  <main class="site-container py-12 md:py-20">
+    <header class="max-w-3xl">
+      <h1 class="t-h1">About PrepNAce</h1>
+      <p class="t-lead mt-5">PrepNAce is an education and student-development platform. It helps learners understand their subjects, prepare for exams and build skills they can use after school.</p>
+    </header>
+
+    <section class="mt-14 grid gap-10 md:grid-cols-[1fr_1.4fr]">
+      <h2 class="t-h2">Why it exists</h2>
+      <div class="space-y-4">
+        <p class="t-body">An exam is one day; what a student learns on the way to it lasts much longer. Good teaching, practice material and guidance are often scattered and hard to find.</p>
+        <p class="t-body">PrepNAce puts them in one place: teaching that explains the reasoning, practice that shows where you stand, and materials you can come back to. The aim is <span class="pen-mark">knowledge and confidence students carry forward</span>, not only a score.</p>
+      </div>
+    </section>
+
+    <section class="mt-16 md:mt-24" aria-labelledby="areas-heading">
+      <h2 id="areas-heading" class="t-h2">What PrepNAce covers</h2>
+      <ul class="mt-8 grid gap-x-10 sm:grid-cols-2">
+        {areas.map((area) => (
+          <li class="border-t border-line py-5">
+            <a href={area.href} class="link text-lg">{area.title}</a>
+            <p class="t-small mt-1">{area.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mt-16 flex flex-col items-start gap-5 md:mt-24 md:flex-row md:items-center md:justify-between">
+      <p class="t-h3 max-w-xl">Have a question about PrepNAce, or want to work together?</p>
+      <a href="/contact/" class="btn btn-primary">Contact PrepNAce</a>
+    </section>
   </main>
 </Layout>

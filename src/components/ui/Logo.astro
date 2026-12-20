@@ -1,10 +1,16 @@
-<a href="/" class="inline-flex items-center gap-2 text-xl font-semibold" aria-label="PrepNAce home">
+---
+interface Props {
+  tone?: "default" | "light";
+}
+const { tone = "default" } = Astro.props;
+---
+<a href="/" class="inline-flex min-h-11 shrink-0 items-center gap-2 text-xl font-bold" aria-label="PrepNAce home">
   <img
     src="/assets/prepnace-logo-mark.png"
     alt=""
     width="48"
     height="48"
-    class="h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11"
+    class="h-10 w-10 shrink-0 object-contain"
   />
-  <span class="text-primary">Prep<span class="text-accent">N</span>Ace</span>
+  <span class={tone === "light" ? "text-white" : "text-primary dark:text-primary-light"}>Prep<span class="text-accent">N</span>Ace</span>
 </a>

@@ -26,6 +26,10 @@ const pageTitle = title.includes(siteConfig.name) ? title : `${title} | ${siteCo
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/prepnace-logo-mark.png?v=2" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+<link rel="preload" href="/fonts/literata-var.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<meta name="theme-color" content="#14543b" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0b1a14" media="(prefers-color-scheme: dark)" />
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
 <meta name="keywords" content={keywords} />

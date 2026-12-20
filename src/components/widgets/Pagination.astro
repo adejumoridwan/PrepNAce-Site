@@ -24,15 +24,15 @@ const getPageLink = (pageNum: number): string => {
 
 <nav aria-label="Pagination" class="flex justify-center mt-12">
   <ul class="flex items-center gap-1">
-    <!-- 上一页按钮 -->
+    <!-- Previous page按钮 -->
     {currentPage > 1 ? (
       <li>
         <a
           href={getPageLink(currentPage - 1)}
-          class="flex items-center justify-center w-10 h-10 rounded-md border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+          class="flex items-center justify-center w-11 h-11 rounded-md border border-field text-ink hover:bg-band transition-colors"
           aria-label="Go to previous page"
         >
-          <span class="sr-only">上一页</span>
+          <span class="sr-only">Previous page</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="20"
@@ -51,10 +51,10 @@ const getPageLink = (pageNum: number): string => {
     ) : (
       <li>
         <span
-          class="flex items-center justify-center w-10 h-10 rounded-md border border-neutral-200 dark:border-neutral-700 text-neutral-400 dark:text-neutral-600 cursor-not-allowed"
+          class="flex items-center justify-center w-11 h-11 rounded-md border border-field text-ink-muted opacity-50 cursor-not-allowed"
           aria-disabled="true"
         >
-          <span class="sr-only">上一页</span>
+          <span class="sr-only">Previous page</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="20"
@@ -78,7 +78,7 @@ const getPageLink = (pageNum: number): string => {
         <li>
           <a
             href={getPageLink(1)}
-            class="flex items-center justify-center w-10 h-10 rounded-md border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+            class="flex items-center justify-center w-11 h-11 rounded-md border border-field text-ink hover:bg-band transition-colors"
             aria-label="Go to page 1"
           >
             1
@@ -86,7 +86,7 @@ const getPageLink = (pageNum: number): string => {
         </li>
         {startPage > 2 && (
           <li>
-            <span class="flex items-center justify-center w-10 h-10 text-neutral-500 dark:text-neutral-400">
+            <span class="flex items-center justify-center w-11 h-11 text-ink-muted">
               ...
             </span>
           </li>
@@ -100,10 +100,10 @@ const getPageLink = (pageNum: number): string => {
         <a
           href={getPageLink(pageNum)}
           class:list={[
-            "flex items-center justify-center w-10 h-10 rounded-md border transition-colors",
+            "flex items-center justify-center w-11 h-11 rounded-md border transition-colors",
             pageNum === currentPage
-              ? "bg-primary text-white border-primary dark:bg-primary dark:border-primary"
-              : "border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+              ? "bg-brand text-on-brand border-brand font-bold"
+              : "border-field text-ink hover:bg-band"
           ]}
           aria-label={`Go to page ${pageNum}`}
           aria-current={pageNum === currentPage ? "page" : undefined}
@@ -118,7 +118,7 @@ const getPageLink = (pageNum: number): string => {
       <>
         {endPage < totalPages - 1 && (
           <li>
-            <span class="flex items-center justify-center w-10 h-10 text-neutral-500 dark:text-neutral-400">
+            <span class="flex items-center justify-center w-11 h-11 text-ink-muted">
               ...
             </span>
           </li>
@@ -126,7 +126,7 @@ const getPageLink = (pageNum: number): string => {
         <li>
           <a
             href={getPageLink(totalPages)}
-            class="flex items-center justify-center w-10 h-10 rounded-md border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+            class="flex items-center justify-center w-11 h-11 rounded-md border border-field text-ink hover:bg-band transition-colors"
             aria-label={`Go to page ${totalPages}`}
           >
             {totalPages}
@@ -135,15 +135,15 @@ const getPageLink = (pageNum: number): string => {
       </>
     )}
 
-    <!-- 下一页按钮 -->
+    <!-- Next page按钮 -->
     {currentPage < totalPages ? (
       <li>
         <a
           href={getPageLink(currentPage + 1)}
-          class="flex items-center justify-center w-10 h-10 rounded-md border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+          class="flex items-center justify-center w-11 h-11 rounded-md border border-field text-ink hover:bg-band transition-colors"
           aria-label="Go to next page"
         >
-          <span class="sr-only">下一页</span>
+          <span class="sr-only">Next page</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="20"
@@ -162,10 +162,10 @@ const getPageLink = (pageNum: number): string => {
     ) : (
       <li>
         <span
-          class="flex items-center justify-center w-10 h-10 rounded-md border border-neutral-200 dark:border-neutral-700 text-neutral-400 dark:text-neutral-600 cursor-not-allowed"
+          class="flex items-center justify-center w-11 h-11 rounded-md border border-field text-ink-muted opacity-50 cursor-not-allowed"
           aria-disabled="true"
         >
-          <span class="sr-only">下一页</span>
+          <span class="sr-only">Next page</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="20"
