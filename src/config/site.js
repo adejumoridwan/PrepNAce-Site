@@ -3,7 +3,7 @@ const products = [
 	{
 		name: 'PrepNAce App',
 		slug: 'mobile-app',
-		description: 'Practice JAMB, WAEC and NECO past questions and track your performance.',
+		description: 'Practice JAMB, WAEC and NECO model and past questions and track your performance.',
 		url: '/products/mobile-app/',
 		status: 'available',
 	},
