@@ -6,6 +6,7 @@ import { siteConfig, socialLinks } from "@/config/site.js";
 const currentYear = new Date().getFullYear();
 const primaryLinks = [
   { name: "Teaching & Coaching", url: "/teaching-coaching/" },
+  ...(siteConfig.booking.calLink ? [{ name: "Book a free session", url: "/book/" }] : []),
   { name: "Exam Prep", url: "/exam-prep/" },
   { name: "Resources", url: "/resources/" },
   { name: "Blog", url: "/blog/" },

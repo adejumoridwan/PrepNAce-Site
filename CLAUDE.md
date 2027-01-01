@@ -48,7 +48,7 @@ pnpm check
 ## Routes
 
 - `/`, `/about/`, `/contact/`
-- `/teaching-coaching/`, `/exam-prep/`
+- `/teaching-coaching/`, `/exam-prep/`, `/book/`
 - `/products/`, `/products/[slug]/`
 - `/resources/`, `/resources/[slug]/`
 - `/blog/`, `/blog/[slug]/`, `/blog/page/[page]/`
@@ -63,6 +63,7 @@ Old SaaS-template routes redirect to relevant PrepNAce pages or home through `as
 - Products include PrepNAce App, PrepNAce POST-UTME, CountDown, PrepNAce Store, PrepNAce Skills, and PrepNAce Opportunity.
 - Social URLs start empty. Render social links only when configured. External links use `target="_blank"` with `rel="noopener noreferrer"`.
 - Add a PDF under `public/resources/` and one metadata entry to `src/data/resources.js`. Do not invent or link to files that do not exist. Resource filters are static and serialize filters in URL query parameters.
+- Session booking uses the public Cal.com link in `siteConfig.booking.calLink`. While it is empty, `/book/` shows a contact fallback and links to it are hidden. Never commit a Cal.com API key.
 - Blog posts use `src/content/post/`; add title, description, publish date, author, category, tags, optional image and reading time.
 - Do not add authentication, database, or CMS without an explicit request. Contact submissions use Formspree via `PUBLIC_FORMSPREE_ENDPOINT`; keep its endpoint configurable and never expose private API keys in public variables.
 

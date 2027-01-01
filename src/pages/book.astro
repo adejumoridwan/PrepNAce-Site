@@ -1,0 +1,106 @@
+---
+import { ArrowRight, CalendarDays } from "@lucide/astro";
+import Layout from "@/layouts/Layout.astro";
+import { siteConfig } from "@/config/site.js";
+
+const { calLink, minutes } = siteConfig.booking;
+const calUrl = `https://cal.com/${calLink}`;
+---
+
+<Layout title="Book a Free Session | PrepNAce" description={`Book a free ${minutes}-minute online session with PrepNAce about your subjects, exams or study plan.`}>
+  <main class="site-container py-12 md:py-20">
+    <header class="max-w-3xl">
+      <h1 class="t-h1">Book a <span class="pen-mark">free {minutes}-minute</span> session</h1>
+      <p class="t-lead mt-5">Talk through a subject you find hard, the exam you are preparing for, or how to plan your study time. There is nothing to pay.</p>
+    </header>
+
+    {calLink ? (
+      <section class="mt-12" aria-labelledby="booking-heading">
+        <div id="booking-intro" class="panel p-7 sm:p-10">
+          <h2 id="booking-heading" class="t-h2">Pick a day and time</h2>
+          <p class="t-body mt-3">Choose a time, then enter your name and email address. Your confirmation comes by email, with the details for joining and a link to cancel or move the session.</p>
+          <p class="t-body mt-3">If you are under 18, ask a parent or guardian before you book.</p>
+          <a id="booking-open" href={calUrl} data-link={calLink} class="btn btn-primary mt-7"><CalendarDays size={18} aria-hidden="true" /> See available times</a>
+          <p class="t-small mt-5">Bookings are handled by Cal.com, which loads when you select the button. Read how we use your details in our <a href="/privacy/" class="link">Privacy Policy</a>.</p>
+        </div>
+        <div id="booking-area" hidden>
+          <p id="booking-status" class="t-body" role="status">Loading available times…</p>
+          <div id="booking-calendar" class="min-h-[36rem]"></div>
+          <p class="t-small mt-5">Calendar not showing? <a href={calUrl} target="_blank" rel="noopener noreferrer" class="link">Open it on Cal.com</a>.</p>
+        </div>
+      </section>
+    ) : (
+      <section class="panel mt-12 p-7 sm:p-10">
+        <h2 class="t-h2">Online booking is not open yet</h2>
+        <p class="t-body mt-3">Send a message with the subject or exam you need help with and the days that suit you.</p>
+        <a href="/contact/" class="btn btn-primary mt-7">Contact PrepNAce <ArrowRight size={18} aria-hidden="true" /></a>
+      </section>
+    )}
+  </main>
+</Layout>
+
+<script>
+  const ORIGIN = "https://app.cal.com";
+  const NAMESPACE = "booking";
+  const button = document.querySelector<HTMLAnchorElement>("#booking-open");
+  const intro = document.querySelector<HTMLElement>("#booking-intro");
+  const area = document.querySelector<HTMLElement>("#booking-area");
+  const status = document.querySelector<HTMLElement>("#booking-status");
+  const theme = () => (document.documentElement.classList.contains("dark") ? "dark" : "light");
+
+  // Same queue as Cal.com's official snippet: calls made before embed.js
+  // arrives are replayed by it, under a named calendar.
+  function loadCal() {
+    const w = window as any;
+    if (w.Cal) return w.Cal.ns[NAMESPACE];
+    const queued = () => {
+      const api: any = (...args: unknown[]) => { api.q.push(args); };
+      api.q = [];
+      return api;
+    };
+    const cal = queued();
+    const calendar = queued();
+    cal.ns = { [NAMESPACE]: calendar };
+    cal.loaded = true;
+    w.Cal = cal;
+    calendar("init", NAMESPACE, { origin: ORIGIN });
+    cal("initNamespace", NAMESPACE);
+    const script = document.createElement("script");
+    script.src = `${ORIGIN}/embed/embed.js`;
+    script.onerror = showFailure;
+    document.head.appendChild(script);
+    return calendar;
+  }
+
+  function showFailure() {
+    if (!status) return;
+    status.hidden = false;
+    status.textContent = "The calendar did not load. Check your connection, or use the link below.";
+  }
+
+  button?.addEventListener("click", (event) => {
+    // Leave "open in new tab" and similar clicks alone.
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !intro || !area) return;
+    event.preventDefault();
+    intro.hidden = true;
+    area.hidden = false;
+    area.tabIndex = -1;
+    area.focus();
+
+    const cal = loadCal();
+    cal("inline", {
+      elementOrSelector: "#booking-calendar",
+      calLink: button.dataset.link,
+      config: { layout: "month_view", theme: theme() },
+    });
+    const applyUi = () => (window as any).Cal.ns[NAMESPACE]("ui", {
+      theme: theme(),
+      layout: "month_view",
+      cssVarsPerTheme: { light: { "cal-brand": "#14543b" }, dark: { "cal-brand": "#8fcbad" } },
+    });
+    applyUi();
+    new MutationObserver(applyUi).observe(document.documentElement, { attributeFilter: ["class"] });
+    cal("on", { action: "linkReady", callback: () => { if (status) status.hidden = true; } });
+    cal("on", { action: "linkFailed", callback: showFailure });
+  });
+</script>

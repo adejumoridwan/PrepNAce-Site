@@ -46,6 +46,8 @@ Blog posts live at `src/content/post/<slug>/index.mdx`. The schema supports titl
 
 PDF files belong under `public/resources/`. Add each resource once to `src/data/resources.js` with title, subject, topic, description, slug and public PDF URL. Subject/topic filters are generated from metadata and reflected in URL parameters. Do not create database or CMS dependencies.
 
+The `/book/` page offers a free session through a Cal.com embed, loaded only when the visitor asks for it. Set the public link in `siteConfig.booking.calLink`; while empty, the page shows a contact fallback.
+
 The contact form submits directly to the configured Formspree endpoint. Set `PUBLIC_FORMSPREE_ENDPOINT` in the deployment environment. Without it, the form shows a setup message and provides the configured email address as a fallback.
 
 ## Brand And SEO

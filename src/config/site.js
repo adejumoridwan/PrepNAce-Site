@@ -57,6 +57,12 @@ export const siteConfig = {
 		whatsapp: '+2349021138475',
 		phone: '+2349021138475',
 	},
+	// Free session booking (/book/). Public Cal.com link such as 'username/30min'.
+	// Never put a Cal.com API key here. Empty shows a "not open yet" message.
+	booking: {
+		calLink: 'ridwan-adejumo-suleiman-lxe1kw/30min',
+		minutes: 30,
+	},
 	meta: {
 		title: 'PrepNAce | Academic Excellence & Success',
 		description: 'PrepNAce helps students learn, prepare for examinations, develop useful skills and achieve their academic goals.',
